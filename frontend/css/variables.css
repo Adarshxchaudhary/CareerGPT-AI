@@ -1,0 +1,128 @@
+/* =========================================================
+   VARIABLES.CSS
+   Design tokens for CareerGPT AI
+   Signature: "the path" — a winding-roadmap motif used for
+   active states, progress rings and section rules.
+   ========================================================= */
+
+:root {
+
+  /* ---------- Brand palette ---------- */
+  --ink:            #0C1024;   /* near-black navy — sidebar rail, dark mode base */
+  --ink-soft:       #151a33;
+  --surface:        #ffffff;   /* light mode page surface */
+  --surface-alt:    #f5f6fc;   /* light mode section surface */
+  --surface-raised: #ffffff;
+
+  --brand:          #5B5FEF;   /* indigo-violet primary */
+  --brand-2:        #8B7CF6;   /* lighter violet, gradient partner */
+  --brand-ink:      #3336b8;
+
+  --growth:         #17B978;   /* teal-green — progress / roadmap / success */
+  --growth-soft:    #e4f9f0;
+
+  --amber:          #FFB020;   /* warm accent — scores, highlights, warnings */
+  --amber-soft:     #fff3dc;
+
+  --danger:         #f0475b;
+  --danger-soft:    #fde7ea;
+
+  /* ---------- Text ---------- */
+  --text-primary:   #10132a;
+  --text-secondary: #565b7a;
+  --text-muted:     #8a8fb0;
+  --text-inverse:   #f4f5ff;
+
+  /* ---------- Borders / lines ---------- */
+  --border:         #e7e8f3;
+  --border-strong:  #d3d5ea;
+  --border-glass:   rgba(255, 255, 255, 0.14);
+
+  /* ---------- Gradients ---------- */
+  --gradient-brand: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 55%, #a78bfa 100%);
+  --gradient-path:  linear-gradient(90deg, var(--brand) 0%, var(--growth) 100%);
+  --gradient-ink:   linear-gradient(180deg, #0C1024 0%, #171c38 100%);
+  --gradient-glow:  radial-gradient(60% 60% at 50% 0%, rgba(91, 95, 239, 0.16) 0%, rgba(91, 95, 239, 0) 70%);
+
+  /* ---------- Typography ---------- */
+  --font-display: 'Sora', 'Poppins', system-ui, sans-serif;
+  --font-body:    'Poppins', system-ui, -apple-system, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --fs-xs:   clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+  --fs-sm:   clamp(0.82rem, 0.8rem + 0.15vw, 0.9rem);
+  --fs-base: clamp(0.92rem, 0.9rem + 0.2vw, 1rem);
+  --fs-md:   clamp(1.02rem, 1rem + 0.25vw, 1.125rem);
+  --fs-lg:   clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+  --fs-xl:   clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+  --fs-2xl:  clamp(1.7rem, 1.4rem + 1.6vw, 2.5rem);
+  --fs-3xl:  clamp(2.1rem, 1.7rem + 2.4vw, 3.2rem);
+
+  /* ---------- Spacing scale ---------- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.375rem;
+  --space-xs:  0.5rem;
+  --space-sm:  0.75rem;
+  --space-md:  1rem;
+  --space-lg:  1.5rem;
+  --space-xl:  2rem;
+  --space-2xl: 2.75rem;
+  --space-3xl: 4rem;
+
+  /* ---------- Radii ---------- */
+  --radius-sm:  10px;
+  --radius-md:  16px;
+  --radius-lg:  22px;
+  --radius-xl:  28px;
+  --radius-pill: 999px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-xs: 0 1px 2px rgba(16, 19, 42, 0.06);
+  --shadow-sm: 0 4px 14px rgba(16, 19, 42, 0.06);
+  --shadow-md: 0 12px 30px rgba(16, 19, 42, 0.08);
+  --shadow-lg: 0 24px 60px rgba(16, 19, 42, 0.14);
+  --shadow-brand: 0 14px 34px rgba(91, 95, 239, 0.28);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  /* ---------- Glass ---------- */
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-blur: 18px;
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+
+  /* ---------- Layout ---------- */
+  --sidebar-w: 272px;
+  --sidebar-w-collapsed: 84px;
+  --panel-w: 300px;
+  --header-h: 76px;
+  --container-max: 1720px;
+}
+
+/* ---------- Dark mode ---------- */
+body.dark-mode {
+  --surface:        #0C1024;
+  --surface-alt:    #10142c;
+  --surface-raised: #141935;
+
+  --text-primary:   #f4f5ff;
+  --text-secondary: #b9bde0;
+  --text-muted:     #7d81a8;
+
+  --border:         #232849;
+  --border-strong:  #2e3459;
+  --border-glass:   rgba(255, 255, 255, 0.08);
+
+  --glass-bg: rgba(20, 25, 53, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.32);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}

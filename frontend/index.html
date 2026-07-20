@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>CareerGPT AI | Intelligent Career Assistant</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <!-- Poppins (body/UI — original) + Sora (display headings) + JetBrains Mono (stat numbers) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    >
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ========================================= -->
+    <!-- SIDEBAR -->
+    <!-- ========================================= -->
+
+    <aside class="sidebar">
+
+        <!-- Logo -->
+
+        <div class="logo">
+
+            <i class="fa-solid fa-graduation-cap"></i>
+
+            <h2>CareerGPT</h2>
+
+        </div>
+
+        <!-- New Chat -->
+
+        <button class="new-chat">
+
+            <i class="fa-solid fa-plus"></i>
+
+            <span>New Chat</span>
+
+        </button>
+
+        <!-- Navigation -->
+
+        <nav>
+
+            <ul>
+
+                <li id="navChat" class="active">
+
+                    <i class="fa-solid fa-comments"></i>
+
+                    <span>AI Chat</span>
+
+                </li>
+
+                <li id="navResume">
+
+                    <i class="fa-solid fa-file-pdf"></i>
+
+                    <span>Resume Analyzer</span>
+
+                </li>
+
+                <li id="navATS">
+
+                    <i class="fa-solid fa-chart-simple"></i>
+
+                    <span>ATS Checker</span>
+
+                </li>
+
+                <li id="navCover">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <span>Cover Letter</span>
+
+                </li>
+
+                <li id="navInterview">
+
+                    <i class="fa-solid fa-user-tie"></i>
+
+                    <span>Interview Prep</span>
+
+                </li>
+
+                <li id="navRoadmap">
+
+                    <i class="fa-solid fa-road"></i>
+
+                    <span>Career Roadmap</span>
+
+                </li>
+
+                <li id="navSkillGap">
+
+                    <i class="fa-solid fa-lightbulb"></i>
+
+                    <span>Skill Gap Analysis</span>
+
+                </li>
+
+                <li id="navResources">
+
+                    <i class="fa-solid fa-book-open"></i>
+
+                    <span>Learning Resources</span>
+
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <!-- Bottom -->
+
+        <div class="sidebar-bottom">
+
+            <button id="themeBtn">
+
+                <i class="fa-solid fa-moon"></i>
+
+                <span>Dark Mode</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- ========================================= -->
+    <!-- MAIN -->
+    <!-- ========================================= -->
+
+    <main class="main">
+                <!-- ========================================= -->
+        <!-- HEADER -->
+        <!-- ========================================= -->
+
+        <header class="header">
+
+            <div class="header-left">
+
+                <!-- NEW: mobile sidebar toggle (styling/JS hook only, added for responsive redesign) -->
+                <button
+                    id="sidebarToggle"
+                    class="sidebar-toggle"
+                    aria-label="Toggle navigation menu"
+                    type="button"
+                >
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <!-- NEW: wrapper div around original title/subtitle, purely a styling hook -->
+                <div class="hgroup">
+
+                    <h1>CareerGPT AI</h1>
+
+                    <p>Your Intelligent Career Assistant</p>
+
+                </div>
+
+            </div>
+
+            <div class="header-right">
+
+                <!-- NEW: mobile toggle for the right insights panel -->
+                <button
+                    id="panelToggle"
+                    class="panel-toggle"
+                    aria-label="Toggle insights panel"
+                    type="button"
+                >
+                    <i class="fa-solid fa-chart-simple"></i>
+                </button>
+
+                <div class="profile" id="loginBtn">
+
+                    <i class="fa-solid fa-user-circle"></i>
+
+                    <span id="profileText">Login</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- ========================================= -->
+        <!-- PAGES -->
+        <!-- ========================================= -->
+
+        <div id="pages">
+
+            <!-- ===================================== -->
+            <!-- CHAT PAGE -->
+            <!-- ===================================== -->
+
+            <section id="chatPage" class="page active">
+
+                <!-- Hero -->
+
+                <section class="hero">
+
+                    <h2>Welcome 👋</h2>
+
+                    <p>
+
+                        Ask career questions, upload your resume,
+                        generate cover letters, prepare for interviews,
+                        discover missing skills and receive AI-powered
+                        career guidance.
+
+                    </p>
+
+                </section>
+
+                <!-- Feature Cards -->
+
+                <section class="cards">
+
+                    <div class="card">
+
+                        <i class="fa-solid fa-comments"></i>
+
+                        <h3>Career Chat</h3>
+
+                        <p>
+
+                            Get instant AI career guidance.
+
+                        </p>
+
+                    </div>
+
+                    <div class="card">
+
+                        <i class="fa-solid fa-file-arrow-up"></i>
+
+                        <h3>Resume Analyzer</h3>
+
+                        <p>
+
+                            Upload and analyze your resume.
+
+                        </p>
+
+                    </div>
+
+                    <div class="card">
+
+                        <i class="fa-solid fa-chart-pie"></i>
+
+                        <h3>ATS Checker</h3>
+
+                        <p>
+
+                            Improve your ATS score.
+
+                        </p>
+
+                    </div>
+
+                    <div class="card">
+
+                        <i class="fa-solid fa-user-tie"></i>
+
+                        <h3>Interview Prep</h3>
+
+                        <p>
+
+                            Practice AI interview questions.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <!-- Chat -->
+
+                <section class="chat-container">
+
+                    <div
+                        class="messages"
+                        id="messages"
+                    >
+
+                        <div class="message ai">
+
+                            <div class="avatar">
+
+                                <i class="fa-solid fa-robot"></i>
+
+                            </div>
+
+                            <div class="bubble">
+
+                                👋 Hello!
+
+                                <br><br>
+
+                                I'm <strong>CareerGPT AI</strong>.
+
+                                <br><br>
+
+                                I can help you with:
+
+                                <ul>
+
+                                    <li>Resume Review</li>
+
+                                    <li>ATS Analysis</li>
+
+                                    <li>Interview Preparation</li>
+
+                                    <li>Career Roadmaps</li>
+
+                                    <li>Skill Gap Analysis</li>
+
+                                    <li>Cover Letter Generation</li>
+
+                                </ul>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Typing -->
+
+                    <div
+                        class="typing"
+                        id="typing"
+                        style="display:none;"
+                    >
+
+                        <span></span>
+
+                        <span></span>
+
+                        <span></span>
+
+                    </div>
+
+                    <!-- Input Area -->
+
+                    <div class="input-area">
+
+                        <!-- Upload Resume -->
+
+                        <button
+                            id="uploadBtn"
+                            title="Upload Resume"
+                        >
+
+                            <i class="fa-solid fa-paperclip"></i>
+
+                        </button>
+
+                        <!-- Chat -->
+
+                        <input
+
+                            id="prompt"
+
+                            type="text"
+
+                            placeholder="Ask anything about your career..."
+
+                            autocomplete="off"
+
+                        >
+
+                        <!-- Send -->
+
+                        <button
+
+                            id="sendBtn"
+
+                            title="Send"
+
+                        >
+
+                            <i class="fa-solid fa-paper-plane"></i>
+
+                        </button>
+
+                    </div>
+
+                </section>
+
+            </section>
+                        <!-- ===================================== -->
+            <!-- RESUME ANALYZER -->
+            <!-- ===================================== -->
+
+            <section id="resumePage" class="page">
+
+                <div class="page-header">
+
+                    <h2>
+                        <i class="fa-solid fa-file-pdf"></i>
+                        Resume Analyzer
+                    </h2>
+
+                    <p>
+                        Upload your resume and receive a complete AI analysis,
+                        ATS score, strengths, weaknesses and improvement
+                        suggestions.
+                    </p>
+
+                </div>
+
+                <div class="tool-card">
+
+                    <button
+                        type="button"
+                        id="resumePageBtn"
+                        class="primary-btn"
+                    >
+
+                        <i class="fa-solid fa-upload"></i>
+
+                        Upload Resume
+
+                    </button>
+
+                    <p class="small-text">
+
+                        Supported format:
+                        <strong>PDF</strong>
+
+                    </p>
+
+                </div>
+
+                <div
+                    id="resumeResult"
+                    class="result-card"
+                >
+
+                </div>
+
+            </section>
+
+            <!-- ===================================== -->
+            <!-- ATS CHECKER -->
+            <!-- ===================================== -->
+
+            <section id="atsPage" class="page">
+
+                <div class="page-header">
+
+                    <h2>
+
+                        <i class="fa-solid fa-chart-simple"></i>
+
+                        ATS Resume Checker
+
+                    </h2>
+
+                    <p>
+
+                        Check whether your resume is ATS friendly and discover
+                        missing keywords before applying.
+
+                    </p>
+
+                </div>
+
+                <div class="tool-card">
+
+                    <button
+                        type="button"
+                        id="atsUploadBtn"
+                        class="primary-btn"
+                    >
+
+                        <i class="fa-solid fa-file-arrow-up"></i>
+
+                        Analyze Resume
+
+                    </button>
+
+                    <p class="small-text">
+
+                        AI will evaluate
+
+                    </p>
+
+                    <ul>
+
+                        <li>ATS Score</li>
+
+                        <li>Formatting</li>
+
+                        <li>Keywords</li>
+
+                        <li>Projects</li>
+
+                        <li>Skills</li>
+
+                        <li>Experience</li>
+
+                    </ul>
+
+                </div>
+
+                <div
+                    id="atsResult"
+                    class="result-card"
+                >
+
+                </div>
+
+            </section>
+
+            <!-- ===================================== -->
+            <!-- INTERVIEW PREPARATION -->
+            <!-- ===================================== -->
+
+            <section id="interviewPage" class="page">
+
+                <div class="page-header">
+
+                    <h2>
+
+                        <i class="fa-solid fa-user-tie"></i>
+
+                        AI Interview Preparation
+
+                    </h2>
+
+                    <p>
+
+                        Generate personalized interview questions based on your
+                        target role and experience level.
+
+                    </p>
+
+                </div>
+
+                <div class="tool-card">
+
+                    <label>
+
+                        Target Role
+
+                    </label>
+
+                    <input
+
+                        id="jobRole"
+
+                        type="text"
+
+                        placeholder="Example: Frontend Developer"
+
+                    >
+
+                    <label>
+
+                        Experience Level
+
+                    </label>
+
+                    <select id="experienceLevel">
+
+                        <option value="Fresher">
+
+                            Fresher
+
+                        </option>
+
+                        <option value="Intern">
+
+                            Intern
+
+                        </option>
+
+                        <option value="Junior">
+
+                            Junior Developer
+
+                        </option>
+
+                        <option value="Mid">
+
+                            Mid-Level
+
+                        </option>
+
+                        <option value="Senior">
+
+                            Senior Developer
+
+                        </option>
+
+                    </select>
+
+                    <button
+
+                        id="generateInterview"
+
+                        class="primary-btn"
+
+                    >
+
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                        Generate Questions
+
+                    </button>
+
+                </div>
+
+                <div
+                    id="interviewResult"
+                    class="result-card"
+                >
+
+                </div>
+
+            </section>
+            <!-- ===================================== -->
+            <!-- COVER LETTER GENERATOR -->
+            <!-- ===================================== -->
+
+            <section id="coverPage" class="page">
+
+                <div class="page-header">
+
+                    <h2>
+
+                        <i class="fa-solid fa-envelope-open-text"></i>
+
+                        AI Cover Letter Generator
+
+                    </h2>
+
+                    <p>
+
+                        Generate a professional, ATS-friendly cover letter
+                        tailored to your desired job.
+
+                    </p>
+
+                </div>
+
+                <div class="tool-card">
+
+                    <label>
+
+                        Job Description
+
+                    </label>
+
+                    <textarea
+
+                        id="jobDescription"
+
+                        rows="10"
+
+                        placeholder="Paste the complete job description here..."
+
+                    ></textarea>
+
+                    <button
+
+                        id="generateCover"
+
+                        class="primary-btn"
+
+                    >
+
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                        Generate Cover Letter
+
+                    </button>
+
+                </div>
+
+                <div
+
+                    id="coverResult"
+
+                    class="result-card"
+
+                >
+
+                </div>
+
+            </section>
+
+            <!-- ===================================== -->
+            <!-- CAREER ROADMAP -->
+            <!-- ===================================== -->
+
+            <section id="roadmapPage" class="page">
+
+                <div class="page-header">
+
+                    <h2>
+
+                        <i class="fa-solid fa-road"></i>
+
+                        AI Career Roadmap
+
+                    </h2>
+
+                    <p>
+
+                        Receive a personalized learning roadmap toward your
+                        dream career.
+
+                    </p>
+
+                </div>
+
+                <div class="tool-card">
+
+                    <label>
+
+                        Career Goal
+
+                    </label>
+
+                    <input
+
+                        id="careerGoal"
+
+                        type="text"
+
+                        placeholder="Example: AI Engineer"
+
+                    >
+
+                    <label>
+
+                        Current Level
+
+                    </label>
+
+                    <select id="roadmapLevel">
+
+                        <option>Beginner</option>
+
+                        <option>Intermediate</option>
+
+                        <option>Advanced</option>
+
+                    </select>
+
+                    <button
+
+                        id="generateRoadmap"
+
+                        class="primary-btn"
+
+                    >
+
+                        <i class="fa-solid fa-route"></i>
+
+                        Generate Roadmap
+
+                    </button>
+
+                </div>
+
+                <div
+
+                    id="roadmapResult"
+
+                    class="result-card"
+
+                >
+
+                </div>
+
+            </section>
+
+            <!-- ===================================== -->
+            <!-- SKILL GAP ANALYSIS -->
+            <!-- ===================================== -->
+
+            <section id="skillGapPage" class="page">
+
+                <div class="page-header">
+
+                    <h2>
+
+                        <i class="fa-solid fa-lightbulb"></i>
+
+                        AI Skill Gap Analysis
+
+                    </h2>
+
+                    <p>
+
+                        Compare your skills against your dream job and discover
+                        exactly what you need to learn.
+
+                    </p>
+
+                </div>
+
+                <div class="tool-card">
+
+                    <label>
+
+                        Target Role
+
+                    </label>
+
+                    <input
+
+                        id="targetRole"
+
+                        type="text"
+
+                        placeholder="Example: Full Stack Developer"
+
+                    >
+
+                    <label>
+
+                        Current Skills
+
+                    </label>
+
+                    <textarea
+
+                        id="currentSkills"
+
+                        rows="8"
+
+                        placeholder="Example: HTML, CSS, JavaScript, Python..."
+
+                    ></textarea>
+
+                    <button
+
+                        id="analyzeSkills"
+
+                        class="primary-btn"
+
+                    >
+
+                        <i class="fa-solid fa-chart-column"></i>
+
+                        Analyze Skills
+
+                    </button>
+
+                </div>
+
+                <div
+
+                    id="skillGapResult"
+
+                    class="result-card"
+
+                >
+
+                </div>
+
+            </section>
+
+            <!-- ===================================== -->
+            <!-- LEARNING RESOURCES -->
+            <!-- ===================================== -->
+
+            <section id="resourcesPage" class="page">
+
+                <div class="page-header">
+
+                    <h2>
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                        AI Learning Resources
+
+                    </h2>
+
+                    <p>
+
+                        Discover the best courses, books, YouTube channels,
+                        documentation and certifications.
+
+                    </p>
+
+                </div>
+
+                <div class="tool-card">
+
+                    <label>
+
+                        Target Role
+
+                    </label>
+
+                    <input
+
+                        id="resourceRole"
+
+                        type="text"
+
+                        placeholder="Example: Machine Learning Engineer"
+
+                    >
+
+                    <label>
+
+                        Experience Level
+
+                    </label>
+
+                    <select id="resourceLevel">
+
+                        <option>Beginner</option>
+
+                        <option>Intermediate</option>
+
+                        <option>Advanced</option>
+
+                    </select>
+
+                    <button
+
+                        id="generateResources"
+
+                        class="primary-btn"
+
+                    >
+
+                        <i class="fa-solid fa-graduation-cap"></i>
+
+                        Generate Resources
+
+                    </button>
+
+                </div>
+
+                <div
+
+                    id="resourcesResult"
+
+                    class="result-card"
+
+                >
+
+                </div>
+
+            </section>
+
+        </div>
+     </main>
+    <!-- ===================================== -->
+    <!-- RIGHT SIDEBAR -->
+    <!-- ===================================== -->
+
+    <aside class="right-panel">
+
+        <!-- Suggested Prompts -->
+
+        <div class="panel-card">
+
+            <h3>
+
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+                Suggested Prompts
+
+            </h3>
+
+            <button class="suggestion">
+
+                Review my resume
+
+            </button>
+
+            <button class="suggestion">
+
+                Generate interview questions
+
+            </button>
+
+            <button class="suggestion">
+
+                Create a career roadmap
+
+            </button>
+
+            <button class="suggestion">
+
+                Improve my resume
+
+            </button>
+
+            <button class="suggestion">
+
+                Generate a cover letter
+
+            </button>
+
+            <button class="suggestion">
+
+                Find missing skills
+
+            </button>
+
+        </div>
+
+        <!-- Quick Statistics -->
+
+        <div class="panel-card">
+
+            <h3>
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                Quick Statistics
+
+            </h3>
+
+            <div class="stat">
+
+                <div>
+
+                    <h4>ATS Score</h4>
+
+                    <small>Latest Resume</small>
+
+                </div>
+
+                <span id="atsStat">
+
+                    --
+
+                </span>
+
+            </div>
+
+            <div class="stat">
+
+                <div>
+
+                    <h4>Interviews</h4>
+
+                    <small>Questions Generated</small>
+
+                </div>
+
+                <span id="interviewStat">
+
+                    0
+
+                </span>
+
+            </div>
+
+            <div class="stat">
+
+                <div>
+
+                    <h4>Roadmaps</h4>
+
+                    <small>Generated</small>
+
+                </div>
+
+                <span id="roadmapStat">
+
+                    0
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- AI Tips -->
+
+        <div class="panel-card">
+
+            <h3>
+
+                <i class="fa-solid fa-lightbulb"></i>
+
+                AI Career Tips
+
+            </h3>
+
+            <ul class="tips-list">
+
+                <li>
+
+                    Tailor your resume for every job application.
+
+                </li>
+
+                <li>
+
+                    Keep ATS score above 80%.
+
+                </li>
+
+                <li>
+
+                    Showcase projects before certifications.
+
+                </li>
+
+                <li>
+
+                    Quantify achievements using numbers.
+
+                </li>
+
+                <li>
+
+                    Practice interview questions daily.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- Recent Activity -->
+
+        <div class="panel-card">
+
+            <h3>
+
+                <i class="fa-solid fa-clock-rotate-left"></i>
+
+                Recent Activity
+
+            </h3>
+
+            <div id="recentActivity">
+
+                <p>
+
+                    No recent activity.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- AI Status -->
+
+        <div class="panel-card">
+
+            <h3>
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                AI Status
+
+            </h3>
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                Gemini AI Connected
+
+            </div>
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                Backend Online
+
+            </div>
+
+            <div class="status">
+
+                <span class="status-dot"></span>
+
+                Database Connected
+
+            </div>
+
+        </div>
+
+        <!-- Version -->
+
+        <div class="panel-card version-card">
+
+            <small>
+
+                CareerGPT AI
+
+            </small>
+
+            <h4>
+
+                Version 2.0
+
+            </h4>
+
+            <p>
+
+                Powered by Gemini AI
+
+            </p>
+
+        </div>
+
+    </aside>
+
+</div>
+
+<!-- ================================================= -->
+<!-- NEW: mobile drawer overlays (sidebar + insights panel) -->
+<!-- ================================================= -->
+
+<div id="sidebarOverlay" class="sidebar-overlay"></div>
+<div id="panelOverlay" class="panel-overlay"></div>
+
+<!-- ================================================= -->
+<!-- LOGIN MODAL -->
+<!-- ================================================= -->
+
+<div id="loginModal" class="modal">
+
+    <div class="modal-content">
+
+        <button id="closeLogin" class="close-btn">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+        <h2>
+
+            Welcome Back 👋
+
+        </h2>
+
+        <p>
+
+            Login to continue using CareerGPT AI
+
+        </p>
+
+        <div class="input-group">
+
+            <label>Email Address</label>
+
+            <input
+                id="loginEmail"
+                type="email"
+                placeholder="example@email.com"
+            >
+
+        </div>
+
+        <div class="input-group">
+
+            <label>Password</label>
+
+            <input
+                id="loginPassword"
+                type="password"
+                placeholder="••••••••"
+            >
+
+        </div>
+
+        <button
+            id="loginSubmit"
+            class="primary-btn"
+        >
+
+            <i class="fa-solid fa-right-to-bracket"></i>
+
+            Login
+
+        </button>
+
+        <p class="switch-auth">
+
+            Don't have an account?
+
+            <a href="#" id="openSignup">
+
+                Create Account
+
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- SIGNUP MODAL -->
+<!-- ================================================= -->
+
+<div id="signupModal" class="modal">
+
+    <div class="modal-content">
+
+        <button id="closeSignup" class="close-btn">
+
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+        <h2>
+
+            Create Your CareerGPT Account
+
+        </h2>
+
+        <p>
+
+            Join thousands of students preparing for their careers.
+
+        </p>
+
+        <div class="input-group">
+
+            <label>Full Name</label>
+
+            <input
+                id="signupName"
+                type="text"
+                placeholder="Rahul Kumar"
+            >
+
+        </div>
+
+        <div class="input-group">
+
+            <label>Email Address</label>
+
+            <input
+                id="signupEmail"
+                type="email"
+                placeholder="example@email.com"
+            >
+
+        </div>
+
+        <div class="input-group">
+
+            <label>Password</label>
+
+            <input
+                id="signupPassword"
+                type="password"
+                placeholder="Create a strong password"
+            >
+
+        </div>
+
+        <button
+            id="signupBtn"
+            class="primary-btn"
+        >
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            Create Account
+
+        </button>
+
+        <p class="switch-auth">
+
+            Already have an account?
+
+            <a href="#" id="openLogin">
+
+                Login
+
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- USER DROPDOWN -->
+<!-- ================================================= -->
+
+<div id="userMenu" class="user-menu hidden">
+
+    <div class="user-header">
+
+        <div class="user-avatar">
+
+            <i class="fa-solid fa-user"></i>
+
+        </div>
+
+        <div>
+
+            <strong id="userName">
+
+                Guest
+
+            </strong>
+
+            <small>
+
+                CareerGPT User
+
+            </small>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <button id="profileBtn">
+
+        <i class="fa-solid fa-user-gear"></i>
+
+        My Profile
+
+    </button>
+
+    <button id="historyBtn">
+
+        <i class="fa-solid fa-clock-rotate-left"></i>
+
+        Chat History
+
+    </button>
+
+    <button id="settingsBtn">
+
+        <i class="fa-solid fa-gear"></i>
+
+        Settings
+
+    </button>
+
+    <button id="logoutBtn">
+
+        <i class="fa-solid fa-right-from-bracket"></i>
+
+        Logout
+
+    </button>
+
+</div>
+
+<!-- ================================================= -->
+<!-- HIDDEN FILE INPUT -->
+<!-- ================================================= -->
+
+<input
+    type="file"
+    id="resumeUpload"
+    accept=".pdf"
+    hidden
+>
+
+<input
+    type="file"
+    id="atsUpload"
+    accept=".pdf"
+    hidden
+>
+
+<!-- ================================================= -->
+<!-- LOADER -->
+<!-- ================================================= -->
+
+<div id="globalLoader" class="global-loader hidden">
+
+    <div class="loader-box">
+
+        <div class="spinner"></div>
+
+        <p>
+
+            CareerGPT AI is thinking...
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- TOAST -->
+<!-- ================================================= -->
+
+<div id="toast" class="toast">
+
+    <span id="toastText">
+
+        Success
+
+    </span>
+
+</div>
+
+<!-- ================================================= -->
+<!-- FOOTER -->
+<!-- ================================================= -->
+
+<footer class="footer">
+
+    <p>
+
+        © 2026 CareerGPT AI
+
+        • Powered by
+
+        <strong>Groq AI</strong>
+
+        • Built with
+
+        ❤️ HTML • CSS • JavaScript • Node.js • MongoDB
+
+    </p>
+
+</footer>
+
+<!-- ================================================= -->
+<!-- JAVASCRIPT -->
+<!-- ================================================= -->
+
+<script type="module" src="./js/app.js"></script>
+
+<!-- NEW: mobile drawer behaviour only — does not modify app.js -->
+<script src="ui.js"></script>
+
+</body>
+
+</html>

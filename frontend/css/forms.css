@@ -1,0 +1,82 @@
+/* =========================================================
+   FORMS.CSS — labels, inputs, selects, textareas, buttons
+   ========================================================= */
+
+.tool-card label,
+.input-group label {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: -0.35rem;
+}
+
+.tool-card input[type="text"],
+.tool-card select,
+.tool-card textarea,
+.input-group input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  font-size: var(--fs-sm);
+  color: var(--text-primary);
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+}
+
+.tool-card textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+
+.tool-card input::placeholder,
+.tool-card textarea::placeholder,
+.input-group input::placeholder { color: var(--text-muted); }
+
+.tool-card input:focus,
+.tool-card select:focus,
+.tool-card textarea:focus,
+.input-group input:focus {
+  border-color: var(--brand);
+  background: var(--surface-raised);
+  box-shadow: 0 0 0 4px rgba(91, 95, 239, 0.12);
+}
+
+.tool-card select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%238a8fb0' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.4rem;
+  cursor: pointer;
+}
+
+/* ---------- Primary button (shared across all tool pages + modals) ---------- */
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  width: 100%;
+  padding: 0.85rem 1.4rem;
+  border-radius: var(--radius-sm);
+  background: var(--gradient-brand);
+  color: #fff;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  box-shadow: var(--shadow-brand);
+  transition: transform var(--dur-fast) var(--ease-out), filter var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 18px 40px rgba(91, 95, 239, 0.32);
+}
+
+.primary-btn:active { transform: translateY(0); }
+
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}

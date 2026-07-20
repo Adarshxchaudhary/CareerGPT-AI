@@ -1,0 +1,35 @@
+{
+  "name": "careergpt-backend",
+  "version": "3.0.0",
+  "description": "CareerGPT v3 Backend API",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "careergpt",
+    "nodejs",
+    "express",
+    "groq",
+    "mongodb",
+    "ai"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "groq-sdk": "^1.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.7.4",
+    "multer": "^2.2.0",
+    "pdfjs-dist": "^6.1.200"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

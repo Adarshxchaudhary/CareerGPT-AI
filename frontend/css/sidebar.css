@@ -1,0 +1,183 @@
+/* =========================================================
+   SIDEBAR.CSS — left navigation rail
+   Dark glass rail regardless of theme (Linear/Notion-style)
+   ========================================================= */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-lg) var(--space-md);
+  background: var(--gradient-ink);
+  color: var(--text-inverse);
+  border-right: 1px solid var(--border-glass);
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 40;
+  transition: transform var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out);
+}
+
+/* ---------- Logo ---------- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-xs) var(--space-md);
+}
+
+.logo i {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--gradient-brand);
+  color: #fff;
+  font-size: 1.05rem;
+  box-shadow: var(--shadow-brand);
+}
+
+.logo h2 {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}
+
+/* ---------- New chat button ---------- */
+.new-chat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: 0.75rem var(--space-md);
+  border-radius: var(--radius-md);
+  background: var(--gradient-brand);
+  color: #fff;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  box-shadow: var(--shadow-brand);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), filter var(--dur-fast);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.new-chat:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.new-chat:active { transform: translateY(0); }
+
+/* ---------- Nav ---------- */
+.sidebar nav { flex: 1; }
+
+.sidebar nav ul { display: flex; flex-direction: column; gap: 2px; }
+
+.sidebar nav li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0.65rem var(--space-md);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  color: rgba(244, 245, 255, 0.68);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), padding-left var(--dur-fast) var(--ease-out);
+}
+
+.sidebar nav li i {
+  width: 18px;
+  text-align: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.sidebar nav li:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+/* Active item — the "path" signature: a glowing gradient marker */
+.sidebar nav li.active {
+  background: rgba(91, 95, 239, 0.18);
+  color: #fff;
+  font-weight: 600;
+}
+
+.sidebar nav li.active::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 60%;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-path);
+  box-shadow: 0 0 12px rgba(23, 185, 120, 0.6);
+}
+
+/* ---------- Bottom (theme toggle) ---------- */
+.sidebar-bottom {
+  border-top: 1px solid var(--border-glass);
+  padding-top: var(--space-md);
+}
+
+#themeBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  padding: 0.65rem var(--space-md);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-sm);
+  color: rgba(244, 245, 255, 0.75);
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+#themeBtn:hover { background: rgba(255, 255, 255, 0.06); color: #fff; }
+#themeBtn i { width: 18px; text-align: center; }
+
+/* ---------- Mobile hamburger + overlay ---------- */
+.sidebar-toggle,
+.panel-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-size: 1.05rem;
+  box-shadow: var(--shadow-xs);
+  flex-shrink: 0;
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+
+.sidebar-toggle:hover,
+.panel-toggle:hover { border-color: var(--border-strong); }
+
+.sidebar-overlay,
+.panel-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 16, 36, 0.5);
+  backdrop-filter: blur(2px);
+  z-index: 35;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.sidebar-overlay.visible,
+.panel-overlay.visible {
+  display: block;
+  opacity: 1;
+}

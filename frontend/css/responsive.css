@@ -1,0 +1,141 @@
+/* =========================================================
+   RESPONSIVE.CSS
+   Breakpoints (max-width, stepping down from desktop):
+     1440  large displays  -> slightly roomier shell
+     1280  standard laptop -> narrower right panel
+     1080  small laptop    -> right panel becomes a drawer
+     900   tablet landscape-> sidebar becomes a drawer too
+     680   tablet portrait / large phones -> single column
+     420   small phones    -> tightened spacing
+   ========================================================= */
+
+/* ---------- Large displays: give the shell more breathing room ---------- */
+@media (min-width: 1600px) {
+  .app { grid-template-columns: 300px minmax(0, 1fr) 340px; }
+}
+
+/* ---------- Standard laptops: trim the right panel ---------- */
+@media (max-width: 1280px) {
+  .app { grid-template-columns: var(--sidebar-w) minmax(0, 1fr) 260px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Small laptops: right panel becomes an off-canvas drawer ---------- */
+@media (max-width: 1080px) {
+  .sidebar-toggle { display: none; } /* sidebar still docked at this size */
+  .panel-toggle { display: inline-flex; }
+
+  .app { grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
+
+  .right-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: min(340px, 88vw);
+    transform: translateX(100%);
+    box-shadow: var(--shadow-lg);
+    z-index: 45;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .right-panel.mobile-open { transform: translateX(0); }
+}
+
+/* ---------- Tablet landscape: sidebar becomes an off-canvas drawer too ---------- */
+@media (max-width: 900px) {
+  .sidebar-toggle { display: inline-flex; }
+
+  .app { grid-template-columns: minmax(0, 1fr); }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(280px, 84vw);
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+    z-index: 45;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .sidebar.mobile-open { transform: translateX(0); }
+
+  .header { padding-left: var(--space-md); padding-right: var(--space-md); }
+
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
+
+  .messages { max-height: 46vh; }
+}
+
+/* ---------- Tablet portrait / large phones ---------- */
+@media (max-width: 680px) {
+  .header {
+    min-height: 64px;
+    gap: var(--space-sm);
+  }
+
+  .header-left h1 { font-size: var(--fs-lg); }
+  .header-left p { display: none; }
+
+  .profile span { display: none; } /* keep icon only, saves width */
+  .profile { padding: 0.5rem; }
+
+  .page { padding: var(--space-lg) var(--space-md); }
+
+  .hero h2 { font-size: var(--fs-2xl); }
+  .hero p { font-size: var(--fs-sm); }
+
+  .cards { grid-template-columns: 1fr; gap: var(--space-sm); }
+
+  .tool-card { padding: var(--space-lg); }
+  .tool-card ul { grid-template-columns: 1fr; }
+
+  .messages { padding: var(--space-md); gap: var(--space-md); max-height: 50vh; }
+  .message { max-width: 96%; }
+
+  .input-area { padding: var(--space-sm) var(--space-md); }
+
+  .modal-content { padding: var(--space-xl) var(--space-lg) var(--space-lg); }
+
+  .user-menu { right: var(--space-md); width: min(280px, calc(100vw - 2 * var(--space-md))); }
+}
+
+/* ---------- Small phones (320px baseline) ---------- */
+@media (max-width: 420px) {
+  :root { --header-h: 60px; }
+
+  .logo h2 { font-size: var(--fs-md); }
+
+  .page-header h2 { font-size: var(--fs-xl); flex-direction: column; gap: var(--space-xs); }
+
+  .avatar { width: 30px; height: 30px; font-size: 0.8rem; }
+  .bubble { font-size: var(--fs-xs); padding: 0.7rem 0.9rem; }
+
+  .input-area button { width: 38px; height: 38px; }
+  .input-area #prompt { padding: 0.65rem 0.9rem; }
+
+  .toast { bottom: var(--space-md); font-size: var(--fs-xs); padding: 0.7rem 1.1rem; }
+}
+
+/* ---------- Landscape phones: reclaim vertical space in chat ---------- */
+@media (max-width: 900px) and (orientation: landscape) {
+  .messages { max-height: 38vh; }
+  .hero { display: none; }
+}
+
+/* ---------- Touch targets: enlarge tap areas on coarse pointers ---------- */
+@media (pointer: coarse) {
+  .sidebar nav li,
+  .suggestion,
+  #themeBtn,
+  .user-menu button { min-height: 44px; }
+
+  .input-area button,
+  .sidebar-toggle,
+  .panel-toggle,
+  .close-btn { min-width: 44px; min-height: 44px; }
+}
+
+/* ---------- Guard against horizontal scroll everywhere ---------- */
+html, body, .app { max-width: 100%; overflow-x: hidden; }
