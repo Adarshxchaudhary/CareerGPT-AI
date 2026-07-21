@@ -12,6 +12,12 @@ services:
       - ./backend/.env
     restart: always
 
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
 
   frontend:
     container_name: careergpt-frontend
@@ -22,3 +28,9 @@ services:
     depends_on:
       - backend
     restart: always
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
