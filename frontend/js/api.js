@@ -1,5 +1,5 @@
-const BASE_URL = "http://100.27.217.16:3000/api";
-//const BASE_URL = "/api";
+//const BASE_URL = "http://100.27.217.16:3000/api";
+const BASE_URL = "/api";
 
 /* =====================================
    Generic API Request
