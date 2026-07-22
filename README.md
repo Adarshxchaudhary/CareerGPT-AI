@@ -311,6 +311,12 @@ The application is containerized with Docker and can be deployed on:
 GitHub:
 https://github.com/Adarshxchaudhary
 
+Linkedin:
+www.linkedin.com/in/adarshxchaudhary
+
+Live Website:
+https://carrergpt.online 
+
 Email:
 adarshchaudhary669@gmail.com
 
